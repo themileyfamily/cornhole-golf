@@ -55,12 +55,17 @@
       }
 
       var buildUrl = "Build";
-      var loaderUrl = buildUrl + "/unity-web.loader.js";
+      var loaderUrl = buildUrl + "/unity-web-p3.loader.js";
+      var astc = (function () {
+        try { var q = new URLSearchParams(location.search); if (q.has('astc')) return true; if (q.has('dxt')) return false; } catch (e) {}
+        try { var c = document.createElement('canvas'), g = c.getContext('webgl2') || c.getContext('webgl');
+          return !!(g && g.getExtension('WEBGL_compressed_texture_astc')); } catch (e) { return false; }
+      })();
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/unity-web.data.unityweb",
-        frameworkUrl: buildUrl + "/unity-web.framework.js.unityweb",
-        codeUrl: buildUrl + "/unity-web.wasm.unityweb",
+        dataUrl: buildUrl + (astc ? "/unity-web-p3_astc.data.unityweb" : "/unity-web-p3.data.unityweb"),
+        frameworkUrl: buildUrl + "/unity-web-p3.framework.js.unityweb",
+        codeUrl: buildUrl + "/unity-web-p3.wasm.unityweb",
         streamingAssetsUrl: "StreamingAssets",
 
         // If you have a custom web site structure, or want to place multiple Unity build instances on the same page,
